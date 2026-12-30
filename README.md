@@ -1,19 +1,29 @@
-# StarCloud 星云
+# StarCloud
 
-[下载最新版本 · GitHub Releases](https://github.com/CeThum/StarCloud-Releases/releases/latest)　·　[StarCloud 官网](https://starcloud.ondeep.net/)　·　[白皮书](https://starcloud.ondeep.net/white-paper/)
+[Download the latest release](https://github.com/CeThum/StarCloud-Releases/releases/latest) · [Website](https://starcloud.ondeep.net/) · [White paper](https://starcloud.ondeep.net/white-paper/)
 
-StarCloud 使用 ONDEEP NETWORK 在附近设备之间交换消息。请在发布页的 **Assets** 中选择与你的设备相符的文件。
+StarCloud uses ONDEEP NETWORK to exchange messages between nearby devices.
 
-| 平台 | 文件 | 安装方式 |
+## Download and install
+
+Open the latest release and choose the file for your device under **Assets**.
+
+| Platform | File | Installation |
 | --- | --- | --- |
-| Android 8.0 及以上 | `.apk` | 下载已签名的安装包，核对后安装。 |
-| iPhone · iOS 17 及以上 | `.ipa` | 真机版，需用自己的 Apple 签名身份及匹配的描述文件重新签名后安装。 |
-| OpenWrt | `ondeep-openwrt-sdk-*.tar.gz` | 路由器源码 SDK。解压后按 `ondeep/README.md` 为目标固件编译。 |
+| Android 8.0 or later | `.apk` | Download the signed APK, verify its checksum, then install it. |
+| iPhone running iOS 17 or later | `.ipa` | Download the unsigned IPA and verify its checksum. Sign it with your own Apple signing identity and a matching provisioning profile before installing it on your iPhone. |
+| OpenWrt | `ondeep-openwrt-sdk-*.tar.gz` | Extract the SDK and follow `ondeep/README.md` to build it for your router’s firmware. |
 
-Android 应用 ID 和 iPhone 包内的 Bundle ID 均为 `com.ondeep.starcloud`。如果 Apple 签名团队无法使用这个标识，可在重签工具中选择该团队可用的唯一标识。更新时要保持相同的签名团队和标识。
+For OpenWrt, choose the archive with `openwrt-sdk` in its name. GitHub’s automatic **Source code** archives contain only the documentation for this release repository.
 
-旧版应用的标识或签名可能不同。请先核对账户和离线备份，保留原应用，确认新应用能恢复账户后再处理旧版。不要向下载站、签名工具或客服提交钱包助记词和私钥。
+## Verify your download
 
-## 文件校验
+Download `SHA256SUMS.txt` from the same release as your file. Calculate the file’s SHA-256 checksum and compare it with the entry for the exact filename. **Verify the IPA before signing it**, since signing changes the checksum.
 
-从对应版本下载 `SHA256SUMS.txt`，将你下载的文件与其中同名文件的 SHA-256 值逐一比对。IPA 应在重新签名前核对。GitHub 自动提供的 “Source code” 归档只包含此发布仓库的说明。路由器请选文件名含 `openwrt-sdk` 的压缩包。
+## App identifiers and updates
+
+The Android application ID and the iOS bundle ID are both `com.ondeep.starcloud`. If your Apple signing team cannot use this bundle ID, choose a unique one available to your team in your signing tool. Keep the same team and bundle ID for future updates.
+
+Older versions may use a different app identifier or signing identity. Check your account and offline backup first. Keep the old app installed until you confirm that you can restore your account in the new app.
+
+**Never share your wallet recovery phrase or private keys with download sites, signing tools, or support staff.**
